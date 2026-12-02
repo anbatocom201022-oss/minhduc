@@ -12,10 +12,11 @@ for _,f in ipairs(workspace:GetChildren())do if f.Name=="ESP_PvPFolder"then f:De
 for _,b in ipairs(L:GetChildren())do if b:IsA("BlurEffect")and b.Name=="ESPBlur"then b:Destroy()end end
 local sg=I("ScreenGui",{Name="ESP_PvP",ResetOnSpawn=false,IgnoreGuiInset=false,DisplayOrder=999,ZIndexBehavior=Enum.ZIndexBehavior.Sibling},pg)
 local fd=I("Folder",{Name="ESP_PvPFolder"},workspace)
-local HR,LR,OFF=1000,1000,30
+local HR,LR,OFF=1000,1000,40 -- Tăng OFF lên 40 để né đầu nhân vật
 local H1,H2,H3=Color3.fromRGB(80,230,120),Color3.fromRGB(250,200,70),Color3.fromRGB(240,70,70)
 local SK,CP,CM=Color3.fromRGB(0,0,0),Color3.fromRGB(255,40,40),Color3.fromRGB(40,120,255)
 local ON,HL,CH,BX,TP,SKEL,RAINBOW=true,true,true,true,true,false,true
+local SHOW_LV,SHOW_DIST,SHOW_HP,SHOW_WP=true,true,true,true -- Thêm SHOW_WP
 local D,CC={},{}
 local SKEL_BONES={
 {"Head","UpperTorso"},{"UpperTorso","LowerTorso"},{"UpperTorso","LeftUpperArm"},{"LeftUpperArm","LeftLowerArm"},{"LeftLowerArm","LeftHand"},{"UpperTorso","RightUpperArm"},{"RightUpperArm","RightLowerArm"},{"RightLowerArm","RightHand"},{"LowerTorso","LeftUpperLeg"},{"LeftUpperLeg","LeftLowerLeg"},{"LeftLowerLeg","LeftFoot"},{"LowerTorso","RightUpperLeg"},{"RightUpperLeg","RightLowerLeg"},{"RightLowerLeg","RightFoot"},
@@ -36,6 +37,28 @@ if pt then local n=pt.Name:lower()if n:find("pirate")then return "pirate" end if
 for _,key in ipairs({"Team","team","Faction"})do local a=p:GetAttribute(key)if type(a)=="string"then local v=a:lower()if v:find("pirate")then return "pirate" end if v:find("marine")then return "marine" end end end
 return "unknown"
 end
+-- HÀM MỚI: Lấy Vũ khí & Tộc
+local function GetWeaponRace(p, ch)
+    local wpn = "None"
+    if ch then
+        local tool = ch:FindFirstChildOfClass("Tool")
+        if tool then
+            wpn = tool.Name
+            if #wpn > 15 then wpn = string.sub(wpn, 1, 13) .. "..." end
+        end
+    end
+    local race = "Unknown"
+    local r = p:GetAttribute("Race")
+    if type(r) == "string" and r ~= "" then race = r
+    else
+        local d = p:FindFirstChild("Data")
+        if d then
+            local rv = d:FindFirstChild("Race")
+            if rv and type(rv.Value) == "string" then race = rv.Value end
+        end
+    end
+    return wpn, race
+end
 local function GC(id)if CC[id]then return CC[id]end local c=Color3.fromHSV((id*0.618033988749895)%1,.75,1)CC[id]=c return c end
 local function AC2(h,c)h.FillColor=c h.OutlineColor=Color3.fromRGB(255,255,255)h.FillTransparency=CH and .1 or .45 h.OutlineTransparency=0 end
 local function CE(p)if p==pl or D[p]then return end
@@ -45,7 +68,8 @@ local ln=I("Frame",{BackgroundColor3=col,BackgroundTransparency=0,BorderSizePixe
 I("UICorner",{CornerRadius=UDim.new(1,0)},ln)
 local bx=I("Frame",{BackgroundTransparency=1,BorderSizePixel=0,Visible=false,ZIndex=6},sg)
 local bst=I("UIStroke",{Color=col,Thickness=1.5,Transparency=0},bx)
-local ct=I("Frame",{Size=UDim2.new(0,140,0,44),AnchorPoint=Vector2.new(.5,1),BackgroundTransparency=1,BorderSizePixel=0,Visible=false,ZIndex=10},sg)
+-- Tăng kích thước ct: 160x56
+local ct=I("Frame",{Size=UDim2.new(0,160,0,56),AnchorPoint=Vector2.new(.5,1),BackgroundTransparency=1,BorderSizePixel=0,Visible=false,ZIndex=10},sg)
 I("TextLabel",{Size=UDim2.new(1,0,0,11),BackgroundTransparency=1,Text=p.Name,TextColor3=Color3.fromRGB(255,255,255),TextSize=11,Font=Enum.Font.GothamBold,TextXAlignment=Enum.TextXAlignment.Center,TextStrokeTransparency=0,TextStrokeColor3=SK},ct)
 local tm=I("TextLabel",{Size=UDim2.new(1,0,0,10),Position=UDim2.new(0,0,0,11),BackgroundTransparency=1,Text="",TextColor3=Color3.fromRGB(180,180,190),TextSize=9,Font=Enum.Font.GothamBold,TextXAlignment=Enum.TextXAlignment.Center,TextStrokeTransparency=0,TextStrokeColor3=SK},ct)
 local lv=I("TextLabel",{Size=UDim2.new(0,70,0,10),Position=UDim2.new(0,0,0,22),BackgroundTransparency=1,Text="",TextColor3=Color3.fromRGB(255,215,100),TextSize=10,Font=Enum.Font.GothamBold,TextXAlignment=Enum.TextXAlignment.Left,TextStrokeTransparency=0,TextStrokeColor3=SK},ct)
@@ -55,6 +79,8 @@ I("UICorner",{CornerRadius=UDim.new(1,0)},hb)
 local hf=I("Frame",{Size=UDim2.new(1,0,1,0),BackgroundColor3=H1,BorderSizePixel=0},hb)
 I("UICorner",{CornerRadius=UDim.new(1,0)},hf)
 local hl=I("TextLabel",{Size=UDim2.new(1,0,0,9),Position=UDim2.new(0,0,0,36),BackgroundTransparency=1,Text="",TextColor3=Color3.fromRGB(230,230,240),TextSize=9,Font=Enum.Font.GothamBold,TextXAlignment=Enum.TextXAlignment.Center,TextStrokeTransparency=0,TextStrokeColor3=SK},ct)
+-- Label Vũ khí / Tộc
+local wp = I("TextLabel",{Size=UDim2.new(1,0,0,9),Position=UDim2.new(0,0,0,46),BackgroundTransparency=1,Text="",TextColor3=Color3.fromRGB(200,200,210),TextSize=9,Font=Enum.Font.GothamBold,TextXAlignment=Enum.TextXAlignment.Center,TextStrokeTransparency=0,TextStrokeColor3=SK},ct)
 local sk={}
 for i=1,14 do
 local glow=I("Frame",{BackgroundColor3=col,BackgroundTransparency=.7,BorderSizePixel=0,AnchorPoint=Vector2.new(.5,.5),Visible=false,ZIndex=7},sg)
@@ -63,7 +89,7 @@ local f=I("Frame",{BackgroundColor3=col,BackgroundTransparency=0,BorderSizePixel
 I("UICorner",{CornerRadius=UDim.new(1,0)},f)
 sk[i]={f=f,g=glow}
 end
-D[p]={h=h,ln=ln,bx=bx,bst=bst,ct=ct,hf=hf,lv=lv,dl=dl,hl=hl,tm=tm,sk=sk,c=col,t=GT(p),l=0,ts=0}end
+D[p]={h=h,ln=ln,bx=bx,bst=bst,ct=ct,hf=hf,lv=lv,dl=dl,hl=hl,hb=hb,tm=tm,wp=wp,sk=sk,c=col,t=GT(p),l=0,ts=0}end
 local function RE(p)local d=D[p]if not d then return end d.h:Destroy()d.ln:Destroy()d.bx:Destroy()d.ct:Destroy()for _,o in ipairs(d.sk)do o.f:Destroy()o.g:Destroy()end D[p]=nil end
 local function CA()for p in pairs(D)do RE(p)end end
 local function RC()for p,d in pairs(D)do AC2(d.h,d.c)d.bst.Color=d.c end end
@@ -109,7 +135,14 @@ local vp=cam.ViewportSize local ms=select(1,cam:WorldToScreenPoint(og)) local sx
 if ms.Z>0 then sx,sy=ms.X,ms.Y end
 for p,d in pairs(D)do
 if not p.Parent then RE(p)else
-if FT-d.ts>1 then d.ts=FT d.l=GL(p)d.t=GT(p)end
+if FT-d.ts>1 then 
+    d.ts=FT 
+    d.l=GL(p)
+    d.t=GT(p)
+    local ch2 = p.Character
+    local wpn, rc = GetWeaponRace(p, ch2)
+    d.wp.Text = wpn .. " | " .. rc
+end
 local ch=p.Character local hd=ch and ch:FindFirstChild("Head") local hr=ch and ch:FindFirstChild("HumanoidRootPart") local hu=ch and ch:FindFirstChildOfClass("Humanoid")
 if ch and hd and hr and hu and hu.Health>0 then
 local ds=0 if mr then local v=hr.Position-og ds=math.sqrt(v.X*v.X+v.Y*v.Y+v.Z*v.Z)end
@@ -119,7 +152,14 @@ d.ct.Position=UDim2.new(0,sp.X,0,sp.Y-OFF) d.ct.Visible=true
 if d.t=="pirate"then d.tm.Text="HẢI TẶC" d.tm.TextColor3=Color3.fromRGB(255,120,120) elseif d.t=="marine"then d.tm.Text="HẢI QUÂN" d.tm.TextColor3=Color3.fromRGB(150,200,255) else d.tm.Text="" end
 local pc=hu.MaxHealth>0 and math.clamp(hu.Health/hu.MaxHealth,0,1)or 0 d.hf.Size=UDim2.new(pc,0,1,0)
 if pc>.5 then d.hf.BackgroundColor3=H1 elseif pc>.25 then d.hf.BackgroundColor3=H2 else d.hf.BackgroundColor3=H3 end
-d.lv.Text="Lv "..(d.l>0 and tostring(d.l)or "?") d.dl.Text=math.floor(ds+.5).."m" d.hl.Text=math.floor(hu.Health+.5).."/"..math.floor(hu.MaxHealth+.5).." HP"
+d.lv.Visible = SHOW_LV
+d.dl.Visible = SHOW_DIST
+d.hl.Visible = SHOW_HP
+d.hb.Visible = SHOW_HP
+d.wp.Visible = SHOW_WP -- Ẩn/hiện Weapon & Race
+if SHOW_LV then d.lv.Text="Lv "..(d.l>0 and tostring(d.l)or "?") end
+if SHOW_DIST then d.dl.Text=math.floor(ds+.5).."m" end
+if SHOW_HP then d.hl.Text=math.floor(hu.Health+.5).."/"..math.floor(hu.MaxHealth+.5).." HP" end
 if SKEL and ds<=HR then
 local boneList if ch:FindFirstChild("UpperTorso")then boneList=SKEL_BONES else boneList=SKEL_BONES_R6 end
 for i=1,14 do
@@ -150,14 +190,14 @@ end end end)local SPD,JPW=false,false
 local SPD_VAL,JPW_VAL=16,50
 local FOV_VAL=100
 
--- THEME (Phong cách Quantum Onyx)
-local C_BG = Color3.fromRGB(18, 18, 22)
-local C_PANEL = Color3.fromRGB(24, 24, 30)
-local C_CARD = Color3.fromRGB(32, 32, 40)
-local C_CARD_HOV = Color3.fromRGB(45, 45, 55)
-local C_BORDER = Color3.fromRGB(60, 60, 75)
+-- THEME (Tối màu hoàn toàn)
+local C_BG = Color3.fromRGB(10, 10, 12)
+local C_PANEL = Color3.fromRGB(16, 16, 20)
+local C_CARD = Color3.fromRGB(22, 22, 28)
+local C_CARD_HOV = Color3.fromRGB(32, 32, 40)
+local C_BORDER = Color3.fromRGB(40, 40, 50)
 local C_TXT_P = Color3.fromRGB(245, 245, 250)
-local C_TXT_S = Color3.fromRGB(140, 140, 160)
+local C_TXT_S = Color3.fromRGB(120, 120, 140)
 local C_ACCENT = Color3.fromRGB(140, 80, 255) 
 local C_ACCENT2 = Color3.fromRGB(200, 60, 255)
 
@@ -166,7 +206,7 @@ local F_MED = Enum.Font.GothamMedium
 local F_REG = Enum.Font.Gotham
 local F_BLK = Enum.Font.GothamBlack
 
--- FAB (Nút mở menu) - Thu nhỏ và đặt bên trái
+-- FAB (Nút mở menu)
 local FAB = I("TextButton", {
     Size = UDim2.new(0, 50, 0, 50),
     Position = UDim2.new(0, 20, 0.5, -25),
@@ -207,7 +247,7 @@ I("UICorner", {CornerRadius = UDim.new(1, 0)}, LOGO)
 I("TextLabel", {Size = UDim2.new(1,0,1,0), BackgroundTransparency=1, Text="E", TextColor3=C_TXT_P, Font=F_BLK, TextSize=18, ZIndex=203}, LOGO)
 
 I("TextLabel", {Size = UDim2.new(0, 300, 0, 18), Position = UDim2.new(0, 56, 0, 10), BackgroundTransparency = 1, Text = "ESP SYSTEM NEXT", TextColor3 = C_TXT_P, TextSize = 16, Font = F_BLK, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 202}, HD)
-I("TextLabel", {Size = UDim2.new(0, 300, 0, 14), Position = UDim2.new(0, 56, 0, 28), BackgroundTransparency = 1, Text = "Blox Fruits • PvP Edition", TextColor3 = C_TXT_S, TextSize = 11, Font = F_MED, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 202}, HD)
+I("TextLabel", {Size = UDim2.new(0, 300, 0, 14), Position = UDim2.new(0, 56, 0, 28), BackgroundTransparency = 1, Text = "Dark Mode • PvP Edition", TextColor3 = C_TXT_S, TextSize = 11, Font = F_MED, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 202}, HD)
 
 -- Nút Close
 local CLOSE = I("TextButton", {Size = UDim2.new(0, 28, 0, 28), Position = UDim2.new(1, -42, 0, 12), BackgroundColor3 = C_CARD, Text = "×", TextColor3 = C_TXT_P, TextSize = 20, Font = F_BLK, AutoButtonColor = false, ZIndex = 202}, HD)
@@ -247,10 +287,10 @@ end
 -- Hàm hỗ trợ tạo Row tự động căn Y
 local currentY = 0
 local function createSection(parent, title)
-    local sec = I("Frame", {Size = UDim2.new(1, -10, 0, 26), Position = UDim2.new(0, 5, 0, currentY), BackgroundColor3 = C_PANEL, BorderSizePixel = 0, ClipsDescendants = true, ZIndex = 204}, parent)
+    local sec = I("Frame", {Size = UDim2.new(1, -10, 0, 26), Position = UDim2.new(0, 5, 0, currentY), BackgroundColor3 = Color3.fromRGB(18, 18, 22), BorderSizePixel = 0, ClipsDescendants = true, ZIndex = 204}, parent)
     I("UICorner", {CornerRadius = UDim.new(0, 6)}, sec)
-    I("UIGradient", {Color = ColorSequence.new{ColorSequenceKeypoint.new(0, Color3.fromRGB(60, 40, 120)), ColorSequenceKeypoint.new(1, C_PANEL)}}, sec)
-    I("TextLabel", {Size = UDim2.new(1, -10, 1, 0), Position = UDim2.new(0, 10, 0, 0), BackgroundTransparency = 1, Text = title, TextColor3 = C_TXT_P, TextSize = 12, Font = F_BLK, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 205}, sec)
+    I("UIStroke", {Color = C_BORDER, Thickness = 1}, sec)
+    I("TextLabel", {Size = UDim2.new(1, -10, 1, 0), Position = UDim2.new(0, 10, 0, 0), BackgroundTransparency = 1, Text = title, TextColor3 = C_TXT_S, TextSize = 12, Font = F_BLK, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 205}, sec)
     currentY = currentY + 30
 end
 
@@ -260,7 +300,7 @@ local function createToggle(parent, txt, init, cb)
     local stroke = I("UIStroke", {Color = C_BORDER, Thickness = 1, Transparency = 1}, row)
     I("TextLabel", {Size = UDim2.new(1, -70, 1, 0), Position = UDim2.new(0, 12, 0, 0), BackgroundTransparency = 1, Text = txt, TextColor3 = C_TXT_P, TextSize = 13, Font = F_BOLD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 205}, row)
     
-    local track = I("Frame", {Size = UDim2.new(0, 40, 0, 20), Position = UDim2.new(1, -52, 0.5, -10), BackgroundColor3 = Color3.fromRGB(50, 50, 60), BorderSizePixel = 0, ZIndex = 205}, row)
+    local track = I("Frame", {Size = UDim2.new(0, 40, 0, 20), Position = UDim2.new(1, -52, 0.5, -10), BackgroundColor3 = Color3.fromRGB(40, 40, 50), BorderSizePixel = 0, ZIndex = 205}, row)
     I("UICorner", {CornerRadius = UDim.new(1, 0)}, track)
     local knob = I("Frame", {Size = UDim2.new(0, 16, 0, 16), Position = UDim2.new(0, 2, 0.5, -8), BackgroundColor3 = C_TXT_P, BorderSizePixel = 0, ZIndex = 206}, track)
     I("UICorner", {CornerRadius = UDim.new(1, 0)}, knob)
@@ -269,7 +309,7 @@ local function createToggle(parent, txt, init, cb)
     local function setState(v, anim)
         on = v
         local pos = v and UDim2.new(1, -18, 0.5, -8) or UDim2.new(0, 2, 0.5, -8)
-        local bg = v and C_ACCENT or Color3.fromRGB(50, 50, 60)
+        local bg = v and C_ACCENT or Color3.fromRGB(40, 40, 50)
         if anim then
             TS:Create(knob, TweenInfo.new(0.15, Enum.EasingStyle.Quad), {Position=pos}):Play()
             TS:Create(track, TweenInfo.new(0.15), {BackgroundColor3=bg}):Play()
@@ -291,7 +331,7 @@ local function createSlider(parent, label, init, min, max, cb)
     I("TextLabel", {Size = UDim2.new(1, -60, 0, 16), Position = UDim2.new(0, 12, 0, 8), BackgroundTransparency = 1, Text = label, TextColor3 = C_TXT_P, TextSize = 13, Font = F_BOLD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 205}, card)
     local valLbl = I("TextLabel", {Size = UDim2.new(0, 50, 0, 16), Position = UDim2.new(1, -62, 0, 8), BackgroundTransparency = 1, Text = tostring(init), TextColor3 = C_ACCENT, TextSize = 12, Font = F_BLK, TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 205}, card)
     
-    local track = I("Frame", {Size = UDim2.new(1, -24, 0, 4), Position = UDim2.new(0, 12, 0, 32), BackgroundColor3 = Color3.fromRGB(50, 50, 60), BorderSizePixel = 0, ZIndex = 205}, card)
+    local track = I("Frame", {Size = UDim2.new(1, -24, 0, 4), Position = UDim2.new(0, 12, 0, 32), BackgroundColor3 = Color3.fromRGB(40, 40, 50), BorderSizePixel = 0, ZIndex = 205}, card)
     I("UICorner", {CornerRadius = UDim.new(1, 0)}, track)
     local p0 = (init - min) / (max - min)
     local fill = I("Frame", {Size = UDim2.new(p0, 0, 1, 0), BackgroundColor3 = C_ACCENT, BorderSizePixel = 0, ZIndex = 206}, track)
@@ -330,6 +370,12 @@ createToggle(PG_ESP, "Highlight", HL, function(v) HL=v if not HL then for _,d in
 createToggle(PG_ESP, "Chams", CH, function(v) CH=v RC() end)
 createToggle(PG_ESP, "Box ESP", BX, function(v) BX=v if not BX then for _,d in pairs(D)do d.bx.Visible=false end end end)
 createToggle(PG_ESP, "Team Color", TP, function(v) TP=v end)
+
+createSection(PG_ESP, "TEXT INFO")
+createToggle(PG_ESP, "Show Level", SHOW_LV, function(v) SHOW_LV=v end)
+createToggle(PG_ESP, "Show Distance", SHOW_DIST, function(v) SHOW_DIST=v end)
+createToggle(PG_ESP, "Show Health Bar", SHOW_HP, function(v) SHOW_HP=v end)
+createToggle(PG_ESP, "Weapon & Race", SHOW_WP, function(v) SHOW_WP=v end) -- NÚT MỚI
 
 createSection(PG_ESP, "SKELETON")
 createToggle(PG_ESP, "Skeleton", SKEL, function(v) SKEL=v if not SKEL then for _,d in pairs(D)do for _,o in ipairs(d.sk)do o.f.Visible=false o.g.Visible=false end end end end)

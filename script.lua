@@ -274,173 +274,262 @@ end
 end end end)local SPD,JPW=false,false
 local SPD_VAL,JPW_VAL=16,50
 local FOV_VAL=100
-local fabOuter=I("Frame",{Size=UDim2.new(0,56,0,56),Position=UDim2.new(.5,-28,.5,-28),BackgroundTransparency=1,ZIndex=100},sg)
-local MB=I("TextButton",{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.fromRGB(0,0,0),Text="ESP",TextColor3=Color3.fromRGB(255,255,255),TextSize=13,Font=Enum.Font.GothamBold,BorderSizePixel=2,ZIndex=101},fabOuter)
-MB.BorderColor3=Color3.fromRGB(255,255,255)
+
+-- ===== THEME =====
+local TH={
+    bg=Color3.fromRGB(18,18,22),
+    panel=Color3.fromRGB(24,24,30),
+    card=Color3.fromRGB(30,30,38),
+    cardHov=Color3.fromRGB(42,42,52),
+    border=Color3.fromRGB(55,55,68),
+    txtP=Color3.fromRGB(242,242,248),
+    txtS=Color3.fromRGB(138,142,162),
+    accent=Color3.fromRGB(110,170,255),
+    accent2=Color3.fromRGB(180,120,255),
+}
+local F_BOLD=Enum.Font.GothamBold
+local F_MED=Enum.Font.GothamMedium
+local F_REG=Enum.Font.Gotham
+local F_BLK=Enum.Font.GothamBlack
+
+-- ===== FAB =====
+local fab=I("Frame",{Size=UDim2.new(0,64,0,64),Position=UDim2.new(.5,-32,.5,-32),BackgroundColor3=TH.accent,BorderSizePixel=0,ZIndex=100},sg)
+I("UICorner",{CornerRadius=UDim.new(1,0)},fab)
+I("UIStroke",{Color=TH.accent2,Thickness=2,Transparency=.1},fab)
+I("UIGradient",{Color=ColorSequence.new{ColorSequenceKeypoint.new(0,TH.accent),ColorSequenceKeypoint.new(1,TH.accent2)},Rotation=45},fab)
+local MB=I("TextButton",{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text="ESP",TextColor3=TH.txtP,TextSize=14,Font=F_BLK,ZIndex=101},fab)
 DG(MB,MB)
-local MW,MH=460,360
-local M=I("CanvasGroup",{Size=UDim2.new(0,MW,0,MH),Position=UDim2.new(.5,0,.5,0),AnchorPoint=Vector2.new(.5,.5),BackgroundColor3=Color3.fromRGB(0,0,0),GroupTransparency=1,BorderSizePixel=2,Visible=false,Active=true,ZIndex=200},sg)
-M.BorderColor3=Color3.fromRGB(255,255,255)
+
+-- ===== MENU =====
+local MW,MH=520,440
+local M=I("CanvasGroup",{Size=UDim2.new(0,MW,0,MH),Position=UDim2.new(.5,0,.5,0),AnchorPoint=Vector2.new(.5,.5),BackgroundColor3=TH.bg,GroupTransparency=1,BorderSizePixel=0,Visible=false,Active=true,ZIndex=200},sg)
+I("UICorner",{CornerRadius=UDim.new(0,16)},M)
+I("UIStroke",{Color=TH.border,Thickness=1,Transparency=0},M)
+
 local MENU_OPEN=false
 local function openMenu()
-if MENU_OPEN then return end
-MENU_OPEN=true
-M.Visible=true
-M.Size=UDim2.new(0,MW*0.7,0,MH*0.7)
-M.GroupTransparency=1
-TS:Create(M,TweenInfo.new(.22,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Size=UDim2.new(0,MW,0,MH),GroupTransparency=0}):Play()
+    if MENU_OPEN then return end
+    MENU_OPEN=true
+    M.Visible=true
+    M.Size=UDim2.new(0,MW*.85,0,MH*.85)
+    M.GroupTransparency=1
+    TS:Create(M,TweenInfo.new(.28,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Size=UDim2.new(0,MW,0,MH),GroupTransparency=0}):Play()
 end
 local function closeMenu()
-if not MENU_OPEN then return end
-MENU_OPEN=false
-TS:Create(M,TweenInfo.new(.15,Enum.EasingStyle.Quad,Enum.EasingDirection.In),{Size=UDim2.new(0,MW*0.7,0,MH*0.7),GroupTransparency=1}):Play()
-task.wait(.15)
-M.Visible=false
+    if not MENU_OPEN then return end
+    MENU_OPEN=false
+    TS:Create(M,TweenInfo.new(.16,Enum.EasingStyle.Quad,Enum.EasingDirection.In),{Size=UDim2.new(0,MW*.85,0,MH*.85),GroupTransparency=1}):Play()
+    task.wait(.16)
+    M.Visible=false
 end
-local HD=I("TextButton",{Size=UDim2.new(1,0,0,36),BackgroundColor3=Color3.fromRGB(20,20,20),Text="",BorderSizePixel=0,AutoButtonColor=false,ZIndex=201},M)
-local hdr=I("TextLabel",{Size=UDim2.new(1,-50,1,0),Position=UDim2.new(0,12,0,0),BackgroundTransparency=1,Text="ESP MENU",TextColor3=Color3.fromRGB(255,255,255),TextSize=13,Font=Enum.Font.GothamBold,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=202},HD)
-local closeBtn=I("TextButton",{Size=UDim2.new(0,26,0,26),Position=UDim2.new(1,-32,.5,-13),BackgroundColor3=Color3.fromRGB(40,0,0),Text="X",TextColor3=Color3.fromRGB(255,255,255),TextSize=13,Font=Enum.Font.GothamBold,BorderSizePixel=1,AutoButtonColor=false,ZIndex=203},HD)
-closeBtn.BorderColor3=Color3.fromRGB(255,255,255)
+
+-- ===== HEADER =====
+local HD=I("Frame",{Size=UDim2.new(1,0,0,60),BackgroundColor3=TH.panel,BorderSizePixel=0,ZIndex=201},M)
+I("UICorner",{CornerRadius=UDim.new(0,16)},HD)
+I("Frame",{Size=UDim2.new(1,0,0,20),Position=UDim2.new(0,0,1,-20),BackgroundColor3=TH.panel,BorderSizePixel=0,ZIndex=201},HD)
+I("Frame",{Size=UDim2.new(1,0,0,1),Position=UDim2.new(0,0,1,0),BackgroundColor3=TH.border,BorderSizePixel=0,ZIndex=202},HD)
+
+local logo=I("Frame",{Size=UDim2.new(0,34,0,34),Position=UDim2.new(0,16,.5,-17),BackgroundColor3=TH.accent,BorderSizePixel=0,ZIndex=203},HD)
+I("UICorner",{CornerRadius=UDim.new(0,10)},logo)
+I("UIGradient",{Color=ColorSequence.new{ColorSequenceKeypoint.new(0,TH.accent),ColorSequenceKeypoint.new(1,TH.accent2)},Rotation=45},logo)
+I("TextLabel",{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text="E",TextColor3=TH.txtP,TextSize=20,Font=F_BLK,ZIndex=204},logo)
+
+I("TextLabel",{Size=UDim2.new(0,240,0,18),Position=UDim2.new(0,62,.5,-17),BackgroundTransparency=1,Text="ESP MENU",TextColor3=TH.txtP,TextSize=15,Font=F_BLK,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=203},HD)
+I("TextLabel",{Size=UDim2.new(0,240,0,13),Position=UDim2.new(0,62,.5,2),BackgroundTransparency=1,Text="v2.0 • enhanced UI",TextColor3=TH.txtS,TextSize=10,Font=F_MED,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=203},HD)
+
+local closeBtn=I("TextButton",{Size=UDim2.new(0,32,0,32),Position=UDim2.new(1,-46,.5,-16),BackgroundColor3=TH.card,Text="×",TextColor3=TH.txtP,TextSize=22,Font=F_BLK,BorderSizePixel=0,AutoButtonColor=false,ZIndex=204},HD)
+I("UICorner",{CornerRadius=UDim.new(0,10)},closeBtn)
+I("UIStroke",{Color=TH.border,Thickness=1},closeBtn)
 DG(M,HD)
-local SB=I("Frame",{Size=UDim2.new(0,100,1,-36),Position=UDim2.new(0,0,0,36),BackgroundColor3=Color3.fromRGB(15,15,15),BorderSizePixel=0,ZIndex=201},M)
-I("Frame",{Size=UDim2.new(0,1,1,0),Position=UDim2.new(1,-1,0,0),BackgroundColor3=Color3.fromRGB(80,80,80),BorderSizePixel=0,ZIndex=205},SB)
-local CONT=I("Frame",{Size=UDim2.new(1,-100,1,-36),Position=UDim2.new(0,100,0,36),BackgroundTransparency=1,ZIndex=202},M)
-local FB=Enum.Font.GothamBold
-local FT=Enum.Font.Gotham
+
+-- ===== SIDEBAR + CONTENT =====
+local SB=I("Frame",{Size=UDim2.new(0,140,1,-60),Position=UDim2.new(0,0,0,60),BackgroundTransparency=1,ZIndex=201},M)
+I("Frame",{Size=UDim2.new(0,1,1,-20),Position=UDim2.new(1,-1,0,10),BackgroundColor3=TH.border,BorderSizePixel=0,ZIndex=201},SB)
+local CONT=I("Frame",{Size=UDim2.new(1,-140,1,-60),Position=UDim2.new(0,140,0,60),BackgroundTransparency=1,ZIndex=202},M)
+
 local PAGES={}
 local TABBTNS={}
+
 local function mkTab(name,y,canvasH)
-local b=I("TextButton",{Size=UDim2.new(1,-12,0,40),Position=UDim2.new(0,6,0,y),BackgroundColor3=Color3.fromRGB(25,25,25),Text="",BorderSizePixel=1,AutoButtonColor=false,ZIndex=203},SB)
-b.BorderColor3=Color3.fromRGB(80,80,80)
-I("TextLabel",{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text=name,TextColor3=Color3.fromRGB(200,200,200),TextSize=13,Font=FB,TextXAlignment=Enum.TextXAlignment.Center,ZIndex=204},b)
-local sf=I("ScrollingFrame",{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,BorderSizePixel=0,CanvasSize=UDim2.new(0,0,0,canvasH),ScrollBarThickness=4,ScrollBarImageColor3=Color3.fromRGB(120,120,120),ScrollBarImageTransparency=.2,ScrollingDirection=Enum.ScrollingDirection.Y,Visible=false,ZIndex=203},CONT)
-PAGES[name]=sf
-TABBTNS[name]={btn=b,page=sf}
-b.MouseButton1Click:Connect(function()
-for n,t in pairs(TABBTNS)do
-t.page.Visible=false
-t.btn.BackgroundColor3=Color3.fromRGB(25,25,25)
-t.btn.TextLabel.TextColor3=Color3.fromRGB(200,200,200)
+    local b=I("TextButton",{Size=UDim2.new(1,-20,0,42),Position=UDim2.new(0,10,0,y),BackgroundColor3=TH.card,Text="",BorderSizePixel=0,AutoButtonColor=false,ZIndex=203},SB)
+    I("UICorner",{CornerRadius=UDim.new(0,10)},b)
+    local stroke=I("UIStroke",{Color=TH.border,Thickness=1,Transparency=1},b)
+    local ind=I("Frame",{Size=UDim2.new(0,3,0,18),Position=UDim2.new(0,0,.5,-9),BackgroundColor3=TH.accent,BorderSizePixel=0,ZIndex=205,Visible=false},b)
+    I("UICorner",{CornerRadius=UDim.new(1,0)},ind)
+    local lbl=I("TextLabel",{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text=name,TextColor3=TH.txtS,TextSize=13,Font=F_BOLD,ZIndex=204},b)
+
+    local sf=I("ScrollingFrame",{Size=UDim2.new(1,-20,1,-16),Position=UDim2.new(0,10,0,8),BackgroundTransparency=1,BorderSizePixel=0,CanvasSize=UDim2.new(0,0,0,canvasH),ScrollBarThickness=4,ScrollBarImageColor3=TH.accent,ScrollBarImageTransparency=.3,ScrollingDirection=Enum.ScrollingDirection.Y,Visible=false,ZIndex=203},CONT)
+
+    PAGES[name]=sf
+    TABBTNS[name]={btn=b,page=sf,ind=ind,lbl=lbl,stroke=stroke}
+    b:SetAttribute("active",false)
+
+    b.MouseEnter:Connect(function()
+        if not b:GetAttribute("active")then
+            TS:Create(b,TweenInfo.new(.12),{BackgroundColor3=TH.cardHov}):Play()
+            TS:Create(stroke,TweenInfo.new(.12),{Transparency=0,Color=TH.border}):Play()
+        end
+    end)
+    b.MouseLeave:Connect(function()
+        if not b:GetAttribute("active")then
+            TS:Create(b,TweenInfo.new(.12),{BackgroundColor3=TH.card}):Play()
+            TS:Create(stroke,TweenInfo.new(.12),{Transparency=1}):Play()
+        end
+    end)
+
+    b.MouseButton1Click:Connect(function()
+        for n,t in pairs(TABBTNS)do
+            t.page.Visible=false
+            t.ind.Visible=false
+            t.btn:SetAttribute("active",false)
+            TS:Create(t.btn,TweenInfo.new(.15),{BackgroundColor3=TH.card}):Play()
+            TS:Create(t.stroke,TweenInfo.new(.15),{Transparency=1}):Play()
+            TS:Create(t.lbl,TweenInfo.new(.15),{TextColor3=TH.txtS}):Play()
+        end
+        sf.Visible=true
+        ind.Visible=true
+        b:SetAttribute("active",true)
+        TS:Create(b,TweenInfo.new(.15),{BackgroundColor3=TH.cardHov}):Play()
+        TS:Create(stroke,TweenInfo.new(.15),{Transparency=0,Color=TH.accent}):Play()
+        TS:Create(lbl,TweenInfo.new(.15),{TextColor3=TH.txtP}):Play()
+    end)
+    return sf
 end
-sf.Visible=true
-b.BackgroundColor3=Color3.fromRGB(50,50,50)
-b.TextLabel.TextColor3=Color3.fromRGB(255,255,255)
-end)
-return sf
+
+-- ===== TOGGLE (pill switch) =====
+local function TGL(parent,y,txt,desc,init,cb)
+    local row=I("TextButton",{Size=UDim2.new(1,-4,0,52),Position=UDim2.new(0,2,0,y),BackgroundColor3=TH.card,Text="",BorderSizePixel=0,AutoButtonColor=false,ZIndex=204},parent)
+    I("UICorner",{CornerRadius=UDim.new(0,10)},row)
+    local stroke=I("UIStroke",{Color=TH.border,Thickness=1,Transparency=1},row)
+    I("TextLabel",{Size=UDim2.new(1,-72,0,16),Position=UDim2.new(0,14,0,10),BackgroundTransparency=1,Text=txt,TextColor3=TH.txtP,TextSize=13,Font=F_BOLD,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=205},row)
+    I("TextLabel",{Size=UDim2.new(1,-72,0,13),Position=UDim2.new(0,14,0,28),BackgroundTransparency=1,Text=desc,TextColor3=TH.txtS,TextSize=10,Font=F_REG,TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,ZIndex=205},row)
+    local sw=I("Frame",{Size=UDim2.new(0,44,0,24),Position=UDim2.new(1,-58,.5,-12),BackgroundColor3=TH.panel,BorderSizePixel=0,ZIndex=205},row)
+    I("UICorner",{CornerRadius=UDim.new(1,0)},sw)
+    local swStroke=I("UIStroke",{Color=TH.border,Thickness=1,Transparency=1},sw)
+    local kn=I("Frame",{Size=UDim2.new(0,18,0,18),Position=UDim2.new(0,3,.5,-9),BackgroundColor3=TH.txtS,BorderSizePixel=0,ZIndex=206},sw)
+    I("UICorner",{CornerRadius=UDim.new(1,0)},kn)
+    local on=init
+    local function setState(v,anim)
+        on=v
+        local tgtTrack=v and TH.accent or TH.panel
+        local tgtKnob=v and UDim2.new(1,-21,.5,-9) or UDim2.new(0,3,.5,-9)
+        local tgtKnobCol=v and TH.txtP or TH.txtS
+        if anim then
+            TS:Create(sw,TweenInfo.new(.18,Enum.EasingStyle.Quad),{BackgroundColor3=tgtTrack}):Play()
+            TS:Create(kn,TweenInfo.new(.18,Enum.EasingStyle.Quad),{Position=tgtKnob,BackgroundColor3=tgtKnobCol}):Play()
+            TS:Create(swStroke,TweenInfo.new(.18),{Color=v and TH.accent or TH.border,Transparency=v and 0 or 1}):Play()
+        else
+            sw.BackgroundColor3=tgtTrack
+            kn.Position=tgtKnob
+            kn.BackgroundColor3=tgtKnobCol
+            swStroke.Color=v and TH.accent or TH.border
+            swStroke.Transparency=v and 0 or 1
+        end
+    end
+    setState(init,false)
+    row.MouseEnter:Connect(function()TS:Create(stroke,TweenInfo.new(.12),{Transparency=0,Color=TH.border}):Play()end)
+    row.MouseLeave:Connect(function()TS:Create(stroke,TweenInfo.new(.12),{Transparency=1}):Play()end)
+    row.MouseButton1Click:Connect(function()
+        setState(not on,true)
+        cb(on)
+    end)
 end
-local function TGL2(parent,y,txt,desc,init,cb)
-local row=I("TextButton",{Size=UDim2.new(1,-20,0,34),Position=UDim2.new(0,10,0,y),BackgroundColor3=Color3.fromRGB(20,20,20),Text="",BorderSizePixel=1,AutoButtonColor=false,ZIndex=204},parent)
-row.BorderColor3=Color3.fromRGB(80,80,80)
-I("TextLabel",{Size=UDim2.new(1,-50,1,0),Position=UDim2.new(0,10,0,0),BackgroundTransparency=1,Text=txt,TextColor3=Color3.fromRGB(255,255,255),TextSize=12,Font=FB,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=205},row)
-local state=I("TextLabel",{Size=UDim2.new(0,38,1,0),Position=UDim2.new(1,-42,0,0),BackgroundTransparency=1,Text=init and "ON" or "OFF",TextColor3=Color3.fromRGB(255,255,255),TextSize=12,Font=FB,TextXAlignment=Enum.TextXAlignment.Center,ZIndex=205},row)
-I("TextLabel",{Size=UDim2.new(1,-20,0,14),Position=UDim2.new(0,10,0,y+36),BackgroundTransparency=1,Text=desc,TextColor3=Color3.fromRGB(130,130,130),TextSize=10,Font=FT,TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,ZIndex=204},parent)
-local on=init
-row.MouseButton1Click:Connect(function()
-on=not on
-state.Text=on and "ON" or "OFF"
-row.BackgroundColor3=on and Color3.fromRGB(40,40,40) or Color3.fromRGB(20,20,20)
-cb(on)
-end)
+
+-- ===== SLIDER =====
+local function SLIDER(parent,y,label,desc,init,min,max,cb,fmt)
+    local card=I("Frame",{Size=UDim2.new(1,-4,0,72),Position=UDim2.new(0,2,0,y),BackgroundColor3=TH.card,BorderSizePixel=0,ZIndex=204},parent)
+    I("UICorner",{CornerRadius=UDim.new(0,10)},card)
+    I("UIStroke",{Color=TH.border,Thickness=1,Transparency=1},card)
+    I("TextLabel",{Size=UDim2.new(.7,0,0,16),Position=UDim2.new(0,14,0,10),BackgroundTransparency=1,Text=label,TextColor3=TH.txtP,TextSize=13,Font=F_BOLD,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=205},card)
+    local val=I("TextLabel",{Size=UDim2.new(.3,-14,0,16),Position=UDim2.new(.7,0,0,10),BackgroundTransparency=1,Text=fmt and fmt(init)or tostring(init),TextColor3=TH.accent,TextSize=12,Font=F_BLK,TextXAlignment=Enum.TextXAlignment.Right,ZIndex=205},card)
+    local track=I("Frame",{Size=UDim2.new(1,-28,0,5),Position=UDim2.new(0,14,0,38),BackgroundColor3=TH.panel,BorderSizePixel=0,ZIndex=205},card)
+    I("UICorner",{CornerRadius=UDim.new(1,0)},track)
+    local p0=(init-min)/(max-min)
+    local fill=I("Frame",{Size=UDim2.new(p0,0,1,0),BackgroundColor3=TH.accent,BorderSizePixel=0,ZIndex=206},track)
+    I("UICorner",{CornerRadius=UDim.new(1,0)},fill)
+    I("UIGradient",{Color=ColorSequence.new{ColorSequenceKeypoint.new(0,TH.accent),ColorSequenceKeypoint.new(1,TH.accent2)}},fill)
+    local kn=I("Frame",{Size=UDim2.new(0,14,0,14),Position=UDim2.new(p0,0,.5,0),AnchorPoint=Vector2.new(.5,.5),BackgroundColor3=TH.txtP,BorderSizePixel=0,ZIndex=207},track)
+    I("UICorner",{CornerRadius=UDim.new(1,0)},kn)
+    I("UIStroke",{Color=TH.accent,Thickness=2,Transparency=0},kn)
+    I("TextLabel",{Size=UDim2.new(1,-28,0,14),Position=UDim2.new(0,14,0,50),BackgroundTransparency=1,Text=desc,TextColor3=TH.txtS,TextSize=10,Font=F_REG,TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,ZIndex=205},card)
+    local hit=I("TextButton",{Size=UDim2.new(1,-28,0,22),Position=UDim2.new(0,14,0,32),BackgroundTransparency=1,Text="",AutoButtonColor=false,ZIndex=208},card)
+    local drag=false
+    local function upd()
+        local mx=U:GetMouseLocation().X
+        local ap=track.AbsolutePosition.X
+        local aw=track.AbsoluteSize.X
+        if aw<1 then return end
+        local v=math.clamp((mx-ap)/aw,0,1)
+        local real=math.floor(min+(max-min)*v+.5)
+        fill.Size=UDim2.new(v,0,1,0)
+        kn.Position=UDim2.new(v,0,.5,0)
+        val.Text=fmt and fmt(real)or tostring(real)
+        cb(real)
+    end
+    hit.InputBegan:Connect(function(i)if i.UserInputType.Name=="MouseButton1"or i.UserInputType.Name=="Touch"then drag=true upd()end end)
+    U.InputChanged:Connect(function(i)if drag and(i.UserInputType.Name=="MouseMovement"or i.UserInputType.Name=="Touch")then upd()end end)
+    U.InputEnded:Connect(function(i)if i.UserInputType.Name=="MouseButton1"or i.UserInputType.Name=="Touch"then drag=false end end)
+    return val,fill
 end
-local function SLIDER(parent,y,label,desc,init,min,max,cb)
-I("TextLabel",{Size=UDim2.new(.6,0,0,14),Position=UDim2.new(0,10,0,y),BackgroundTransparency=1,Text=label,TextColor3=Color3.fromRGB(230,230,230),TextSize=11,Font=FB,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=204},parent)
-local val=I("TextLabel",{Size=UDim2.new(.4,-20,0,14),Position=UDim2.new(.6,0,0,y),BackgroundTransparency=1,Text=tostring(init),TextColor3=Color3.fromRGB(255,255,255),TextSize=11,Font=FB,TextXAlignment=Enum.TextXAlignment.Right,ZIndex=204},parent)
-local track=I("Frame",{Size=UDim2.new(1,-20,0,4),Position=UDim2.new(0,10,0,y+20),BackgroundColor3=Color3.fromRGB(50,50,50),BorderSizePixel=0,ZIndex=204},parent)
-local p0=(init-min)/(max-min)
-local fill=I("Frame",{Size=UDim2.new(p0,0,1,0),BackgroundColor3=Color3.fromRGB(255,255,255),BorderSizePixel=0,ZIndex=205},track)
-local knob=I("Frame",{Size=UDim2.new(0,10,0,14),Position=UDim2.new(p0,0,.5,0),AnchorPoint=Vector2.new(.5,.5),BackgroundColor3=Color3.fromRGB(255,255,255),BorderSizePixel=1,ZIndex=206},track)
-knob.BorderColor3=Color3.fromRGB(0,0,0)
-local hit=I("TextButton",{Size=UDim2.new(1,-20,0,22),Position=UDim2.new(0,10,0,y+12),BackgroundTransparency=1,Text="",AutoButtonColor=false,ZIndex=207},parent)
-I("TextLabel",{Size=UDim2.new(1,-20,0,14),Position=UDim2.new(0,10,0,y+40),BackgroundTransparency=1,Text=desc,TextColor3=Color3.fromRGB(130,130,130),TextSize=10,Font=FT,TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,ZIndex=204},parent)
-local drag=false
-local function upd()
-local mx=U:GetMouseLocation().X
-local ap=track.AbsolutePosition.X
-local aw=track.AbsoluteSize.X
-if aw<1 then return end
-local v=math.clamp((mx-ap)/aw,0,1)
-local real=math.floor(min+(max-min)*v+.5)
-fill.Size=UDim2.new(v,0,1,0)
-knob.Position=UDim2.new(v,0,.5,0)
-val.Text=tostring(real)
-cb(real)
-end
-hit.InputBegan:Connect(function(i)if i.UserInputType.Name=="MouseButton1"or i.UserInputType.Name=="Touch"then drag=true upd()end end)
-U.InputChanged:Connect(function(i)if drag and(i.UserInputType.Name=="MouseMovement"or i.UserInputType.Name=="Touch")then upd()end end)
-U.InputEnded:Connect(function(i)if i.UserInputType.Name=="MouseButton1"or i.UserInputType.Name=="Touch"then drag=false end end)
-return val,fill
-end
-local PG_ESP=mkTab("ESP",8,480)
-TGL2(PG_ESP,4,"ESP","Bật / tắt toàn bộ hệ thống ESP",ON,function(v)ON=v if ON then for _,p in ipairs(P:GetPlayers())do CE(p)end else CA()end end)
-TGL2(PG_ESP,60,"HIGHLIGHT","Viền phát sáng xuyên tường quanh nhân vật",HL,function(v)HL=v if not HL then for _,d in pairs(D)do d.h.Enabled=false end end end)
-TGL2(PG_ESP,116,"CHAMS","Đổ màu nhân vật đậm hơn khi nhìn xuyên",CH,function(v)CH=v RC()end)
-TGL2(PG_ESP,172,"BOX","Khung vuông bao quanh nhân vật",BX,function(v)BX=v if not BX then for _,d in pairs(D)do d.bx.Visible=false end end end)
-TGL2(PG_ESP,228,"TEAM","Đổi màu theo phe Hải Tặc / Hải Quân",TP,function(v)TP=v end)
-TGL2(PG_ESP,284,"SKELETON","Vẽ xương nhân vật theo khung xương",SKEL,function(v)SKEL=v if not SKEL then for _,d in pairs(D)do for _,o in ipairs(d.sk)do o.f.Visible=false o.g.Visible=false end end end end)
-TGL2(PG_ESP,340,"RAINBOW","Xương đổi màu cầu vồng liên tục",RAINBOW,function(v)RAINBOW=v end)
-TGL2(PG_ESP,396,"TIA","Đường kẻ từ tâm màn hình tới mục tiêu",LR>0,function(v)LR=v and 1000 or 0 if not v then for _,d in pairs(D)do d.ln.Visible=false end end end)
-local PG_OPT=mkTab("OPT",50,470)
-TGL2(PG_OPT,4,"SPEED","Bật tốc độ chạy tùy chỉnh bên dưới",SPD,function(v)SPD=v end)
-local spdVal,spdFill=SLIDER(PG_OPT,60,"WALK","Kéo để chỉnh tốc độ chạy (mặc định 16)",SPD_VAL,16,300,function(v)SPD_VAL=v end)
-TGL2(PG_OPT,116,"JUMP","Bật lực nhảy tùy chỉnh bên dưới",JPW,function(v)JPW=v end)
-local jpwVal,jpwFill=SLIDER(PG_OPT,172,"JUMP","Kéo để chỉnh lực nhảy (mặc định 50)",JPW_VAL,50,500,function(v)JPW_VAL=v end)
-I("Frame",{Size=UDim2.new(1,-20,0,1),Position=UDim2.new(0,10,0,238),BackgroundColor3=Color3.fromRGB(80,80,80),BorderSizePixel=0,ZIndex=204},PG_OPT)
-local fovVal,fovFill=SLIDER(PG_OPT,252,"FOV","Góc nhìn camera - 100 gốc, 200 nhìn xa",FOV_VAL,100,200,function(v)FOV_VAL=v end)
-I("Frame",{Size=UDim2.new(1,-20,0,1),Position=UDim2.new(0,10,0,318),BackgroundColor3=Color3.fromRGB(80,80,80),BorderSizePixel=0,ZIndex=204},PG_OPT)
-I("TextLabel",{Size=UDim2.new(1,-20,0,14),Position=UDim2.new(0,10,0,330),BackgroundTransparency=1,Text="OPACITY",TextColor3=Color3.fromRGB(230,230,230),TextSize=11,Font=FB,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=204},PG_OPT)
-local opVal=I("TextLabel",{Size=UDim2.new(.4,-20,0,14),Position=UDim2.new(.6,0,0,330),BackgroundTransparency=1,Text="100%",TextColor3=Color3.fromRGB(255,255,255),TextSize=11,Font=FB,TextXAlignment=Enum.TextXAlignment.Right,ZIndex=204},PG_OPT)
-local opTrack=I("Frame",{Size=UDim2.new(1,-20,0,4),Position=UDim2.new(0,10,0,350),BackgroundColor3=Color3.fromRGB(50,50,50),BorderSizePixel=0,ZIndex=204},PG_OPT)
-local opFill=I("Frame",{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.fromRGB(255,255,255),BorderSizePixel=0,ZIndex=205},opTrack)
-local opKnob=I("Frame",{Size=UDim2.new(0,10,0,14),Position=UDim2.new(1,0,.5,0),AnchorPoint=Vector2.new(.5,.5),BackgroundColor3=Color3.fromRGB(255,255,255),BorderSizePixel=1,ZIndex=206},opTrack)
-opKnob.BorderColor3=Color3.fromRGB(0,0,0)
-local opHit=I("TextButton",{Size=UDim2.new(1,-20,0,22),Position=UDim2.new(0,10,0,342),BackgroundTransparency=1,Text="",AutoButtonColor=false,ZIndex=207},PG_OPT)
-I("TextLabel",{Size=UDim2.new(1,-20,0,14),Position=UDim2.new(0,10,0,370),BackgroundTransparency=1,Text="Độ trong suốt của bảng menu",TextColor3=Color3.fromRGB(130,130,130),TextSize=10,Font=FT,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=204},PG_OPT)
-local opDrag=false
-local function opUpd()
-local mx=U:GetMouseLocation().X
-local ap=opTrack.AbsolutePosition.X
-local aw=opTrack.AbsoluteSize.X
-if aw<1 then return end
-local v=math.clamp((mx-ap)/aw,0,1)
-opFill.Size=UDim2.new(v,0,1,0)
-opKnob.Position=UDim2.new(v,0,.5,0)
-opVal.Text=math.floor(v*100).."%"
-M.BackgroundTransparency=.05+(1-v)*.5
-end
-opHit.InputBegan:Connect(function(i)if i.UserInputType.Name=="MouseButton1"or i.UserInputType.Name=="Touch"then opDrag=true opUpd()end end)
-U.InputChanged:Connect(function(i)if opDrag and(i.UserInputType.Name=="MouseMovement"or i.UserInputType.Name=="Touch")then opUpd()end end)
-U.InputEnded:Connect(function(i)if i.UserInputType.Name=="MouseButton1"or i.UserInputType.Name=="Touch"then opDrag=false end end)
+
+-- ===== PAGES =====
+local PG_ESP=mkTab("ESP",12,540)
+TGL(PG_ESP,4,"ESP","Bật / tắt toàn bộ hệ thống ESP",ON,function(v)ON=v if ON then for _,p in ipairs(P:GetPlayers())do CE(p)end else CA()end end)
+TGL(PG_ESP,62,"HIGHLIGHT","Viền phát sáng xuyên tường quanh nhân vật",HL,function(v)HL=v if not HL then for _,d in pairs(D)do d.h.Enabled=false end end end)
+TGL(PG_ESP,120,"CHAMS","Đổ màu nhân vật đậm hơn khi nhìn xuyên",CH,function(v)CH=v RC()end)
+TGL(PG_ESP,178,"BOX","Khung vuông bao quanh nhân vật",BX,function(v)BX=v if not BX then for _,d in pairs(D)do d.bx.Visible=false end end end)
+TGL(PG_ESP,236,"TEAM","Đổi màu theo phe Hải Tặc / Hải Quân",TP,function(v)TP=v end)
+TGL(PG_ESP,294,"SKELETON","Vẽ xương nhân vật theo khung xương",SKEL,function(v)SKEL=v if not SKEL then for _,d in pairs(D)do for _,o in ipairs(d.sk)do o.f.Visible=false o.g.Visible=false end end end end)
+TGL(PG_ESP,352,"RAINBOW","Xương đổi màu cầu vồng liên tục",RAINBOW,function(v)RAINBOW=v end)
+TGL(PG_ESP,410,"TIA","Đường kẻ từ tâm màn hình tới mục tiêu",LR>0,function(v)LR=v and 1000 or 0 if not v then for _,d in pairs(D)do d.ln.Visible=false end end end)
+
+local PG_OPT=mkTab("OPT",66,500)
+TGL(PG_OPT,4,"SPEED","Bật tốc độ chạy tùy chỉnh bên dưới",SPD,function(v)SPD=v end)
+SLIDER(PG_OPT,62,"WALK","Kéo để chỉnh tốc độ chạy (mặc định 16)",SPD_VAL,16,300,function(v)SPD_VAL=v end)
+TGL(PG_OPT,140,"JUMP","Bật lực nhảy tùy chỉnh bên dưới",JPW,function(v)JPW=v end)
+SLIDER(PG_OPT,198,"JUMP","Kéo để chỉnh lực nhảy (mặc định 50)",JPW_VAL,50,500,function(v)JPW_VAL=v end)
+SLIDER(PG_OPT,276,"FOV","Góc nhìn camera - 100 gốc, 200 nhìn xa",FOV_VAL,100,200,function(v)FOV_VAL=v end)
+SLIDER(PG_OPT,354,"OPACITY","Độ trong suốt của bảng menu",100,20,100,function(v)M.BackgroundTransparency=.05+(1-(v/100))*.4 end,function(v)return v.."%"end)
+
 PAGES["ESP"].Visible=true
-TABBTNS["ESP"].btn.BackgroundColor3=Color3.fromRGB(50,50,50)
-TABBTNS["ESP"].btn.TextLabel.TextColor3=Color3.fromRGB(255,255,255)
+local t0=TABBTNS["ESP"]
+t0.ind.Visible=true
+t0.btn:SetAttribute("active",true)
+t0.btn.BackgroundColor3=TH.cardHov
+t0.stroke.Transparency=0
+t0.stroke.Color=TH.accent
+t0.lbl.TextColor3=TH.txtP
+
+-- ===== STATS APPLY =====
 local function applyStats()
-local ch=pl.Character
-if not ch then return end
-local hu=ch:FindFirstChildOfClass("Humanoid")
-if not hu then return end
-if SPD and hu.WalkSpeed~=SPD_VAL then hu.WalkSpeed=SPD_VAL end
-if JPW then
-if not hu.UseJumpPower then hu.UseJumpPower=true end
-if hu.JumpPower~=JPW_VAL then hu.JumpPower=JPW_VAL end
-end
-if cam and cam.FieldOfView~=FOV_VAL then cam.FieldOfView=FOV_VAL end
+    local ch=pl.Character
+    if not ch then return end
+    local hu=ch:FindFirstChildOfClass("Humanoid")
+    if not hu then return end
+    if SPD and hu.WalkSpeed~=SPD_VAL then hu.WalkSpeed=SPD_VAL end
+    if JPW then
+        if not hu.UseJumpPower then hu.UseJumpPower=true end
+        if hu.JumpPower~=JPW_VAL then hu.JumpPower=JPW_VAL end
+    end
+    if cam and cam.FieldOfView~=FOV_VAL then cam.FieldOfView=FOV_VAL end
 end
 R.Heartbeat:Connect(applyStats)
 R.RenderStepped:Connect(function()
-if cam and cam.FieldOfView~=FOV_VAL then cam.FieldOfView=FOV_VAL end
+    if cam and cam.FieldOfView~=FOV_VAL then cam.FieldOfView=FOV_VAL end
 end)
 local function hookChar(ch)
-task.wait(1)
-local hu=ch:WaitForChild("Humanoid",5)
-if not hu then return end
-hu:GetPropertyChangedSignal("WalkSpeed"):Connect(function()if SPD and hu.WalkSpeed~=SPD_VAL then hu.WalkSpeed=SPD_VAL end end)
-hu:GetPropertyChangedSignal("JumpPower"):Connect(function()if JPW and hu.JumpPower~=JPW_VAL then hu.JumpPower=JPW_VAL end end)
-hu:GetPropertyChangedSignal("UseJumpPower"):Connect(function()if JPW and not hu.UseJumpPower then hu.UseJumpPower=true end end)
+    task.wait(1)
+    local hu=ch:WaitForChild("Humanoid",5)
+    if not hu then return end
+    hu:GetPropertyChangedSignal("WalkSpeed"):Connect(function()if SPD and hu.WalkSpeed~=SPD_VAL then hu.WalkSpeed=SPD_VAL end end)
+    hu:GetPropertyChangedSignal("JumpPower"):Connect(function()if JPW and hu.JumpPower~=JPW_VAL then hu.JumpPower=JPW_VAL end end)
+    hu:GetPropertyChangedSignal("UseJumpPower"):Connect(function()if JPW and not hu.UseJumpPower then hu.UseJumpPower=true end end)
 end
 if pl.Character then hookChar(pl.Character) end
 pl.CharacterAdded:Connect(hookChar)
+
 MB.MouseButton1Click:Connect(function()
-if MENU_OPEN then closeMenu() else openMenu() end
+    if MENU_OPEN then closeMenu() else openMenu() end
 end)
 closeBtn.MouseButton1Click:Connect(closeMenu)
 print("[ESP] UI LOADED")

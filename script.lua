@@ -217,39 +217,38 @@ end end end)local SPD,JPW=false,false
 local SPD_VAL,JPW_VAL=16,50
 local FOV_VAL=100
 
--- THEME
-local C_BG = Color3.fromRGB(10, 10, 12)
-local C_PANEL = Color3.fromRGB(16, 16, 20)
-local C_CARD = Color3.fromRGB(22, 22, 28)
-local C_BORDER = Color3.fromRGB(40, 40, 50)
-local C_TXT_P = Color3.fromRGB(245, 245, 250)
-local C_TXT_S = Color3.fromRGB(120, 120, 140)
-local C_ACCENT = Color3.fromRGB(140, 80, 255) 
-local C_ACCENT2 = Color3.fromRGB(200, 60, 255)
+-- THEME (Đỏ Đen PvP - Sắc Bén)
+local C_BG = Color3.fromRGB(6, 6, 6)
+local C_PANEL = Color3.fromRGB(12, 12, 12)
+local C_CARD = Color3.fromRGB(18, 18, 18)
+local C_BORDER = Color3.fromRGB(45, 0, 0)
+local C_TXT_P = Color3.fromRGB(255, 255, 255)
+local C_TXT_S = Color3.fromRGB(140, 140, 140)
+local C_RED = Color3.fromRGB(220, 20, 20)
+local C_RED_DARK = Color3.fromRGB(70, 0, 0)
 
 local F_BOLD = Enum.Font.GothamBold
-local F_MED = Enum.Font.GothamMedium
-local F_REG = Enum.Font.Gotham
 local F_BLK = Enum.Font.GothamBlack
+local F_MONO = Enum.Font.Code 
 
--- FAB
+-- FAB (Nút mở menu)
 local FAB = I("TextButton", {
-    Size = UDim2.new(0, 50, 0, 50),
-    Position = UDim2.new(0, 20, 0.5, -25),
-    BackgroundColor3 = C_ACCENT,
-    Text = "ESP",
-    TextColor3 = C_TXT_P,
-    TextSize = 13,
+    Size = UDim2.new(0, 55, 0, 55),
+    Position = UDim2.new(0, 20, 0.5, -27),
+    BackgroundColor3 = C_BG,
+    Text = "PVP",
+    TextColor3 = C_RED,
+    TextSize = 15,
     Font = F_BLK,
     AutoButtonColor = false,
     ZIndex = 100
 }, sg)
-I("UICorner", {CornerRadius = UDim.new(0, 12)}, FAB)
-I("UIStroke", {Color = C_ACCENT2, Thickness = 2}, FAB)
+I("UICorner", {CornerRadius = UDim.new(0, 0)}, FAB) -- Vuông vức
+I("UIStroke", {Color = C_RED, Thickness = 2}, FAB)
 DG(FAB, FAB) 
 
 -- MAIN MENU
-local MW, MH = 540, 380
+local MW, MH = 540, 390
 local M = I("Frame", {
     Size = UDim2.new(0, MW, 0, MH),
     Position = UDim2.new(0.5, 0, 0.5, 0),
@@ -259,41 +258,34 @@ local M = I("Frame", {
     Visible = false,
     ZIndex = 200
 }, sg)
-I("UICorner", {CornerRadius = UDim.new(0, 14)}, M)
-I("UIStroke", {Color = C_BORDER, Thickness = 1}, M)
+I("UICorner", {CornerRadius = UDim.new(0, 0)}, M)
+I("UIStroke", {Color = C_RED, Thickness = 2}, M)
 
--- HEADER
-local HD = I("Frame", {Size = UDim2.new(1, 0, 0, 80), BackgroundColor3 = C_PANEL, BorderSizePixel = 0, ZIndex = 201}, M)
-I("UICorner", {CornerRadius = UDim.new(0, 14)}, HD)
-I("Frame", {Size = UDim2.new(1, 0, 0, 20), Position = UDim2.new(0, 0, 1, -20), BackgroundColor3 = C_PANEL, BorderSizePixel = 0, ZIndex = 201}, HD)
+-- HEADER (Cắt góc, có dải băng đỏ)
+local HD = I("Frame", {Size = UDim2.new(1, 0, 0, 60), BackgroundColor3 = C_PANEL, BorderSizePixel = 0, ZIndex = 201}, M)
+I("Frame", {Size = UDim2.new(0, 6, 1, 0), BackgroundColor3 = C_RED, BorderSizePixel = 0, ZIndex = 202}, HD) -- Dải đỏ trái
+I("Frame", {Size = UDim2.new(1, 0, 0, 2), Position = UDim2.new(0, 0, 1, -2), BackgroundColor3 = C_RED_DARK, BorderSizePixel = 0, ZIndex = 202}, HD) -- Gạch chân
 
--- Logo & Title
-local LOGO = I("Frame", {Size = UDim2.new(0, 34, 0, 34), Position = UDim2.new(0, 14, 0, 12), BackgroundColor3 = C_ACCENT, BorderSizePixel = 0, ZIndex = 202}, HD)
-I("UICorner", {CornerRadius = UDim.new(1, 0)}, LOGO)
-I("TextLabel", {Size = UDim2.new(1,0,1,0), BackgroundTransparency=1, Text="E", TextColor3=C_TXT_P, Font=F_BLK, TextSize=18, ZIndex=203}, LOGO)
+I("TextLabel", {Size = UDim2.new(0, 300, 0, 22), Position = UDim2.new(0, 20, 0, 10), BackgroundTransparency = 1, Text = "ESP SYSTEM // PVP", TextColor3 = C_TXT_P, TextSize = 16, Font = F_BLK, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 202}, HD)
+I("TextLabel", {Size = UDim2.new(0, 300, 0, 14), Position = UDim2.new(0, 20, 0, 30), BackgroundTransparency = 1, Text = "STATUS: ACTIVE | TARGET LOCK: OFF", TextColor3 = C_RED, TextSize = 11, Font = F_MONO, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 202}, HD)
 
-I("TextLabel", {Size = UDim2.new(0, 300, 0, 18), Position = UDim2.new(0, 56, 0, 10), BackgroundTransparency = 1, Text = "ESP SYSTEM NEXT", TextColor3 = C_TXT_P, TextSize = 16, Font = F_BLK, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 202}, HD)
-I("TextLabel", {Size = UDim2.new(0, 300, 0, 14), Position = UDim2.new(0, 56, 0, 28), BackgroundTransparency = 1, Text = "Dark Mode • PvP Edition", TextColor3 = C_TXT_S, TextSize = 11, Font = F_MED, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 202}, HD)
+-- Nút Close (Hình vuông)
+local CLOSE = I("TextButton", {Size = UDim2.new(0, 30, 0, 30), Position = UDim2.new(1, -40, 0, 15), BackgroundColor3 = C_CARD, Text = "X", TextColor3 = C_RED, TextSize = 16, Font = F_BLK, AutoButtonColor = false, ZIndex = 202}, HD)
+I("UICorner", {CornerRadius = UDim.new(0, 0)}, CLOSE)
+I("UIStroke", {Color = C_RED, Thickness = 1}, CLOSE)
 
--- Nút Close
-local CLOSE = I("TextButton", {Size = UDim2.new(0, 28, 0, 28), Position = UDim2.new(1, -42, 0, 12), BackgroundColor3 = C_CARD, Text = "×", TextColor3 = C_TXT_P, TextSize = 20, Font = F_BLK, AutoButtonColor = false, ZIndex = 202}, HD)
-I("UICorner", {CornerRadius = UDim.new(0, 8)}, CLOSE)
-I("UIStroke", {Color = C_BORDER, Thickness = 1}, CLOSE)
-
--- Tabs ngang
-local TABS = I("Frame", {Size = UDim2.new(1, 0, 0, 34), Position = UDim2.new(0, 0, 0, 46), BackgroundTransparency = 1, ZIndex = 202}, HD)
-I("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 15)}, TABS)
+-- Tabs ngang (Căn lề trái, vuông vức)
+local TABS = I("Frame", {Size = UDim2.new(1, 0, 0, 36), Position = UDim2.new(0, 0, 0, 60), BackgroundTransparency = 1, ZIndex = 202}, M)
+I("Frame", {Size = UDim2.new(1, 0, 0, 1), Position = UDim2.new(0, 0, 1, 0), BackgroundColor3 = C_BORDER, BorderSizePixel = 0, ZIndex = 202}, TABS) -- Đường kẻ ngang
 
 local PAGES = {}
 local TAB_BTNS = {}
-local function createTab(name, icon)
-    local b = I("TextButton", {Size = UDim2.new(0, 90, 1, 0), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 203}, TABS)
-    local lbl = I("TextLabel", {Size = UDim2.new(1, 0, 1, 0), BackgroundTransparency = 1, Text = icon .. " " .. name, TextColor3 = C_TXT_S, TextSize = 13, Font = F_BOLD, ZIndex = 204}, b)
-    local ind = I("Frame", {Size = UDim2.new(0, 30, 0, 3), Position = UDim2.new(0.5, -15, 1, -3), BackgroundColor3 = C_ACCENT, BorderSizePixel = 0, Visible = false, ZIndex = 205}, b)
-    I("UICorner", {CornerRadius = UDim.new(1, 0)}, ind)
+local function createTab(name, xPos)
+    local b = I("TextButton", {Size = UDim2.new(0, 110, 1, 0), Position = UDim2.new(0, xPos, 0, 0), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 203}, TABS)
+    local lbl = I("TextLabel", {Size = UDim2.new(1, 0, 1, 0), BackgroundTransparency = 1, Text = name, TextColor3 = C_TXT_S, TextSize = 12, Font = F_BLK, ZIndex = 204}, b)
+    local ind = I("Frame", {Size = UDim2.new(1, -20, 0, 3), Position = UDim2.new(0.5, -0, 1, -3), AnchorPoint = Vector2.new(0.5, 1), BackgroundColor3 = C_RED, BorderSizePixel = 0, Visible = false, ZIndex = 205}, b)
     
-    -- Thêm Active=true và Elastisity để hỗ trợ cuộn mượt trên mobile
-    local page = I("ScrollingFrame", {Size = UDim2.new(1, -20, 1, -90), Position = UDim2.new(0, 10, 0, 90), BackgroundTransparency = 1, BorderSizePixel = 0, CanvasSize = UDim2.new(0, 0, 0, 500), ScrollBarThickness = 3, ScrollBarImageColor3 = C_ACCENT, Visible = false, ZIndex = 203, ScrollingDirection = Enum.ScrollingDirection.Y, ElasticBehavior = Enum.ElasticBehavior.WhenScrollable}, M)
+    local page = I("ScrollingFrame", {Size = UDim2.new(1, -20, 1, -102), Position = UDim2.new(0, 10, 0, 98), BackgroundTransparency = 1, BorderSizePixel = 0, CanvasSize = UDim2.new(0, 0, 0, 500), ScrollBarThickness = 2, ScrollBarImageColor3 = C_RED, Visible = false, ZIndex = 203, ScrollingDirection = Enum.ScrollingDirection.Y, ElasticBehavior = Enum.ElasticBehavior.WhenScrollable}, M)
     
     PAGES[name] = page
     TAB_BTNS[name] = {btn=b, ind=ind, lbl=lbl}
@@ -305,42 +297,44 @@ local function createTab(name, icon)
             PAGES[n].Visible = false
         end
         ind.Visible = true
-        lbl.TextColor3 = C_ACCENT
+        lbl.TextColor3 = C_RED
         page.Visible = true
     end)
     return page
 end
 
+createTab("VISUAL", 10)
+createTab("INFO", 120)
+createTab("OPTIONS", 230)
+
+-- Hàm hỗ trợ tạo Row tự động căn Y
 local currentY = 0
 local function createSection(parent, title)
-    local sec = I("Frame", {Size = UDim2.new(1, -10, 0, 26), Position = UDim2.new(0, 5, 0, currentY), BackgroundColor3 = Color3.fromRGB(18, 18, 22), BorderSizePixel = 0, ClipsDescendants = true, ZIndex = 204}, parent)
-    I("UICorner", {CornerRadius = UDim.new(0, 6)}, sec)
-    I("UIStroke", {Color = C_BORDER, Thickness = 1}, sec)
-    I("TextLabel", {Size = UDim2.new(1, -10, 1, 0), Position = UDim2.new(0, 10, 0, 0), BackgroundTransparency = 1, Text = title, TextColor3 = C_TXT_S, TextSize = 12, Font = F_BLK, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 205}, sec)
+    local sec = I("Frame", {Size = UDim2.new(1, -10, 0, 24), Position = UDim2.new(0, 5, 0, currentY), BackgroundColor3 = C_RED_DARK, BorderSizePixel = 0, ClipsDescendants = true, ZIndex = 204}, parent)
+    I("Frame", {Size = UDim2.new(0, 4, 1, 0), BackgroundColor3 = C_RED, BorderSizePixel = 0, ZIndex = 205}, sec)
+    I("TextLabel", {Size = UDim2.new(1, -10, 1, 0), Position = UDim2.new(0, 10, 0, 0), BackgroundTransparency = 1, Text = string.upper(title), TextColor3 = C_TXT_P, TextSize = 11, Font = F_BLK, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 205}, sec)
     currentY = currentY + 30
 end
 
 local function createToggle(parent, txt, init, cb)
     local row = I("TextButton", {Size = UDim2.new(1, -10, 0, 36), Position = UDim2.new(0, 5, 0, currentY), BackgroundColor3 = C_CARD, Text = "", AutoButtonColor = false, ZIndex = 204}, parent)
-    I("UICorner", {CornerRadius = UDim.new(0, 8)}, row)
     local stroke = I("UIStroke", {Color = C_BORDER, Thickness = 1, Transparency = 1}, row)
-    I("TextLabel", {Size = UDim2.new(1, -70, 1, 0), Position = UDim2.new(0, 12, 0, 0), BackgroundTransparency = 1, Text = txt, TextColor3 = C_TXT_P, TextSize = 13, Font = F_BOLD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 205}, row)
+    I("TextLabel", {Size = UDim2.new(1, -70, 1, 0), Position = UDim2.new(0, 12, 0, 0), BackgroundTransparency = 1, Text = txt, TextColor3 = C_TXT_P, TextSize = 12, Font = F_BOLD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 205}, row)
     
-    local track = I("Frame", {Size = UDim2.new(0, 40, 0, 20), Position = UDim2.new(1, -52, 0.5, -10), BackgroundColor3 = Color3.fromRGB(40, 40, 50), BorderSizePixel = 0, ZIndex = 205}, row)
-    I("UICorner", {CornerRadius = UDim.new(1, 0)}, track)
-    local knob = I("Frame", {Size = UDim2.new(0, 16, 0, 16), Position = UDim2.new(0, 2, 0.5, -8), BackgroundColor3 = C_TXT_P, BorderSizePixel = 0, ZIndex = 206}, track)
-    I("UICorner", {CornerRadius = UDim.new(1, 0)}, knob)
+    -- Nút bật tắt dạng khối vuông (Block)
+    local btn = I("TextButton", {Size = UDim2.new(0, 44, 0, 20), Position = UDim2.new(1, -54, 0.5, -10), BackgroundColor3 = C_BG, BorderSizePixel = 0, Text = init and "ON" or "OFF", TextColor3 = init and C_RED or C_TXT_S, TextSize = 11, Font = F_BLK, ZIndex = 205}, row)
+    local btnStroke = I("UIStroke", {Color = init and C_RED or C_BORDER, Thickness = 1, Transparency = 0}, btn)
     
     local on = init
     local function setState(v, anim)
         on = v
-        local pos = v and UDim2.new(1, -18, 0.5, -8) or UDim2.new(0, 2, 0.5, -8)
-        local bg = v and C_ACCENT or Color3.fromRGB(40, 40, 50)
-        if anim then
-            TS:Create(knob, TweenInfo.new(0.15, Enum.EasingStyle.Quad), {Position=pos}):Play()
-            TS:Create(track, TweenInfo.new(0.15), {BackgroundColor3=bg}):Play()
+        btn.Text = v and "ON" or "OFF"
+        btn.TextColor3 = v and C_RED or C_TXT_S
+        btnStroke.Color = v and C_RED or C_BORDER
+        if v then
+            row.BackgroundColor3 = Color3.fromRGB(25, 10, 10) -- Ám đỏ nhẹ khi ON
         else
-            knob.Position = pos track.BackgroundColor3 = bg
+            row.BackgroundColor3 = C_CARD
         end
     end
     setState(init, false)
@@ -351,26 +345,21 @@ local function createToggle(parent, txt, init, cb)
     currentY = currentY + 42
 end
 
--- HÀM SLIDER ĐÃ ĐƯỢC TỐI ƯU CHỐNG VUỐT NHẦM
 local function createSlider(parent, label, init, min, max, cb)
     local card = I("Frame", {Size = UDim2.new(1, -10, 0, 50), Position = UDim2.new(0, 5, 0, currentY), BackgroundColor3 = C_CARD, BorderSizePixel = 0, ZIndex = 204}, parent)
-    I("UICorner", {CornerRadius = UDim.new(0, 8)}, card)
-    I("TextLabel", {Size = UDim2.new(1, -60, 0, 16), Position = UDim2.new(0, 12, 0, 8), BackgroundTransparency = 1, Text = label, TextColor3 = C_TXT_P, TextSize = 13, Font = F_BOLD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 205}, card)
-    local valLbl = I("TextLabel", {Size = UDim2.new(0, 50, 0, 16), Position = UDim2.new(1, -62, 0, 8), BackgroundTransparency = 1, Text = tostring(init), TextColor3 = C_ACCENT, TextSize = 12, Font = F_BLK, TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 205}, card)
+    I("TextLabel", {Size = UDim2.new(1, -60, 0, 16), Position = UDim2.new(0, 12, 0, 8), BackgroundTransparency = 1, Text = label, TextColor3 = C_TXT_P, TextSize = 12, Font = F_BOLD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 205}, card)
+    local valLbl = I("TextLabel", {Size = UDim2.new(0, 50, 0, 16), Position = UDim2.new(1, -62, 0, 8), BackgroundTransparency = 1, Text = tostring(init), TextColor3 = C_RED, TextSize = 13, Font = F_BLK, TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 205}, card)
     
-    local track = I("Frame", {Size = UDim2.new(1, -24, 0, 4), Position = UDim2.new(0, 12, 0, 32), BackgroundColor3 = Color3.fromRGB(40, 40, 50), BorderSizePixel = 0, ZIndex = 205}, card)
-    I("UICorner", {CornerRadius = UDim.new(1, 0)}, track)
+    local track = I("Frame", {Size = UDim2.new(1, -24, 0, 4), Position = UDim2.new(0, 12, 0, 32), BackgroundColor3 = C_BORDER, BorderSizePixel = 0, ZIndex = 205}, card)
     local p0 = (init - min) / (max - min)
-    local fill = I("Frame", {Size = UDim2.new(p0, 0, 1, 0), BackgroundColor3 = C_ACCENT, BorderSizePixel = 0, ZIndex = 206}, track)
-    I("UICorner", {CornerRadius = UDim.new(1, 0)}, fill)
+    local fill = I("Frame", {Size = UDim2.new(p0, 0, 1, 0), BackgroundColor3 = C_RED, BorderSizePixel = 0, ZIndex = 206}, track)
     
-    local knob = I("Frame", {Size = UDim2.new(0, 12, 0, 12), Position = UDim2.new(p0, 0, 0.5, 0), AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = C_TXT_P, BorderSizePixel = 0, ZIndex = 207}, track)
-    I("UICorner", {CornerRadius = UDim.new(1, 0)}, knob)
-    I("UIStroke", {Color = C_ACCENT, Thickness = 2}, knob)
+    -- Nút kéo (Knob) hình chữ nhật đứng
+    local knob = I("Frame", {Size = UDim2.new(0, 6, 0, 16), Position = UDim2.new(p0, 0, 0.5, 0), AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = C_TXT_P, BorderSizePixel = 0, ZIndex = 207}, track)
+    I("UIStroke", {Color = C_RED, Thickness = 1}, knob)
     
     local hit = I("TextButton", {Size = UDim2.new(1, -24, 0, 20), Position = UDim2.new(0, 12, 0, 24), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 208}, card)
-    
-    local dragState = false -- false = không kéo, "pending" = đang chờ check vuốt, true = đang kéo
+    local dragState = false
     local startPos = Vector2.new()
     
     local function upd()
@@ -400,10 +389,8 @@ local function createSlider(parent, label, init, min, max, cb)
             upd()
         elseif dragState == "pending" and i.UserInputType.Name == "Touch" then
             local delta = i.Position - startPos
-            -- Nếu vuốt dọc > 5px, hủy kéo slider để cho phép cuộn menu
             if math.abs(delta.Y) > math.abs(delta.X) + 5 then
                 dragState = false 
-            -- Nếu vuốt ngang > 5px, xác nhận kéo slider
             elseif math.abs(delta.X) > math.abs(delta.Y) + 5 then
                 dragState = true 
                 upd()
@@ -419,8 +406,8 @@ local function createSlider(parent, label, init, min, max, cb)
     currentY = currentY + 56
 end
 
--- XÂY DỰNG CÁC TRANG (3 TAB RÕ RÀNG)
-local PG_VIS = createTab("VISUAL", "⚙")
+-- XÂY DỰNG CÁC TRANG (3 TAB)
+local PG_VIS = PAGES["VISUAL"]
 currentY = 0
 createSection(PG_VIS, "ESP SETTINGS")
 createToggle(PG_VIS, "ESP Master", ON, function(v) ON=v if ON then for _,p in ipairs(P:GetPlayers())do CE(p)end else CA()end end)
@@ -430,7 +417,7 @@ createToggle(PG_VIS, "Box ESP", BX, function(v) BX=v if not BX then for _,d in p
 createToggle(PG_VIS, "Team Color", TP, function(v) TP=v end)
 PG_VIS.CanvasSize = UDim2.new(0,0,0, currentY + 10)
 
-local PG_INFO = createTab("INFO", "📝")
+local PG_INFO = PAGES["INFO"]
 currentY = 0
 createSection(PG_INFO, "TEXT INFO")
 createToggle(PG_INFO, "Show Level", SHOW_LV, function(v) SHOW_LV=v end)
@@ -444,7 +431,7 @@ createToggle(PG_INFO, "Rainbow Bones", RAINBOW, function(v) RAINBOW=v end)
 createToggle(PG_INFO, "Tracer Line", LR>0, function(v) LR=v and 1000 or 0 if not v then for _,d in pairs(D)do d.ln.Visible=false end end end)
 PG_INFO.CanvasSize = UDim2.new(0,0,0, currentY + 10)
 
-local PG_OPT = createTab("OPTIONS", "👤")
+local PG_OPT = PAGES["OPTIONS"]
 currentY = 0
 createSection(PG_OPT, "PLAYER STATS")
 createToggle(PG_OPT, "Custom Speed", SPD, function(v) SPD=v end)
@@ -464,7 +451,7 @@ PG_OPT.CanvasSize = UDim2.new(0,0,0, currentY + 10)
 
 -- Chọn tab mặc định
 TAB_BTNS["VISUAL"].ind.Visible = true
-TAB_BTNS["VISUAL"].lbl.TextColor3 = C_ACCENT
+TAB_BTNS["VISUAL"].lbl.TextColor3 = C_RED
 PG_VIS.Visible = true
 
 -- ANIMATION MỞ/ĐÓNG
@@ -474,7 +461,7 @@ local function openMenu()
     MENU_OPEN = true
     M.Visible = true
     M.Size = UDim2.new(0, MW*0.85, 0, MH*0.85)
-    TS:Create(M, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Size = UDim2.new(0, MW, 0, MH)}):Play()
+    TS:Create(M, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Size = UDim2.new(0, MW, 0, MH)}):Play()
 end
 local function closeMenu()
     if not MENU_OPEN then return end

@@ -19,7 +19,6 @@ local SK,CP,CM=Color3.fromRGB(0,0,0),Color3.fromRGB(255,40,40),Color3.fromRGB(40
 local ON,HL,CH,BX,TP,SKEL,RAINBOW=true,true,true,true,true,false,true
 local SHOW_LV,SHOW_DIST,SHOW_HP,SHOW_WP=true,true,true,true
 
--- Biến toàn cục cho độ dày
 local LINE_THICK, SKEL_THICK, BOX_THICK = 1.5, 1, 1.5
 
 local D,CC={},{}
@@ -74,7 +73,6 @@ I("UICorner",{CornerRadius=UDim.new(1,0)},ln)
 local bx=I("Frame",{BackgroundTransparency=1,BorderSizePixel=0,Visible=false,ZIndex=6},sg)
 local bst=I("UIStroke",{Color=col,Thickness=BOX_THICK,Transparency=0},bx)
 
--- BẢNG ESP GỌN HƠN
 local ct=I("Frame",{Size=UDim2.new(0,130,0,38),AnchorPoint=Vector2.new(.5,1),BackgroundTransparency=1,BorderSizePixel=0,Visible=false,ZIndex=10},sg)
 local nm=I("TextLabel",{Size=UDim2.new(1,0,0,12),BackgroundTransparency=1,Text=p.Name,TextColor3=Color3.fromRGB(255,255,255),TextSize=11,Font=Enum.Font.GothamBold,TextXAlignment=Enum.TextXAlignment.Center,TextStrokeTransparency=0,TextStrokeColor3=SK},ct)
 local info=I("TextLabel",{Size=UDim2.new(1,0,0,10),Position=UDim2.new(0,0,0,12),BackgroundTransparency=1,Text="",TextColor3=Color3.fromRGB(200,200,210),TextSize=10,Font=Enum.Font.GothamBold,TextXAlignment=Enum.TextXAlignment.Center,TextStrokeTransparency=0,TextStrokeColor3=SK},ct)
@@ -104,7 +102,7 @@ R.Heartbeat:Connect(function(dt)FT=FT+dt end)
 
 local function DL(f,x1,y1,x2,y2)local dx,dy=x2-x1,y2-y1 local L2=math.sqrt(dx*dx+dy*dy)
 if L2<1 then f.Visible=false return end
-f.Size=UDim2.new(0,L2,0,LINE_THICK) -- Cập nhật độ dày
+f.Size=UDim2.new(0,L2,0,LINE_THICK) 
 f.Position=UDim2.new(0,(x1+x2)/2,0,(y1+y2)/2)f.Rotation=math.deg(math.atan2(dy,dx))f.Visible=true end
 
 local function drawBone(bone,p1,p2,color)
@@ -114,9 +112,9 @@ if not o1 or not o2 or s1.Z<=0 or s2.Z<=0 then bone.f.Visible=false bone.g.Visib
 local dx=s2.X-s1.X local dy=s2.Y-s1.Y local len=math.sqrt(dx*dx+dy*dy)
 if len<1 then bone.f.Visible=false bone.g.Visible=false return end
 local rot=math.deg(math.atan2(dy,dx)) local cx=(s1.X+s2.X)/2 local cy=(s1.Y+s2.Y)/2
-bone.f.Size=UDim2.new(0,len,0,SKEL_THICK) -- Cập nhật độ dày
+bone.f.Size=UDim2.new(0,len,0,SKEL_THICK) 
 bone.f.Position=UDim2.new(0,cx,0,cy) bone.f.Rotation=rot bone.f.BackgroundColor3=color bone.f.Visible=true
-bone.g.Size=UDim2.new(0,len+2,0,SKEL_THICK+4) -- Glow to hơn xương chính
+bone.g.Size=UDim2.new(0,len+2,0,SKEL_THICK+4) 
 bone.g.Position=UDim2.new(0,cx,0,cy) bone.g.Rotation=rot bone.g.BackgroundColor3=color bone.g.Visible=true
 end
 
@@ -156,7 +154,6 @@ local ch=p.Character local hd=ch and ch:FindFirstChild("Head") local hr=ch and c
 if ch and hd and hr and hu and hu.Health>0 then
 local ds=0 if mr then local v=hr.Position-og ds=math.sqrt(v.X*v.X+v.Y*v.Y+v.Z*v.Z)end
 
--- LẤY TỌA ĐỘ TRÊN ĐỈNH ĐẦU
 local headTopPos = hd.Position + Vector3.new(0, 1.2, 0)
 local sp,os=cam:WorldToScreenPoint(headTopPos)
 if os and sp.Z>0 then
@@ -220,11 +217,10 @@ end end end)local SPD,JPW=false,false
 local SPD_VAL,JPW_VAL=16,50
 local FOV_VAL=100
 
--- THEME (Tối màu hoàn toàn)
+-- THEME
 local C_BG = Color3.fromRGB(10, 10, 12)
 local C_PANEL = Color3.fromRGB(16, 16, 20)
 local C_CARD = Color3.fromRGB(22, 22, 28)
-local C_CARD_HOV = Color3.fromRGB(32, 32, 40)
 local C_BORDER = Color3.fromRGB(40, 40, 50)
 local C_TXT_P = Color3.fromRGB(245, 245, 250)
 local C_TXT_S = Color3.fromRGB(120, 120, 140)
@@ -236,7 +232,7 @@ local F_MED = Enum.Font.GothamMedium
 local F_REG = Enum.Font.Gotham
 local F_BLK = Enum.Font.GothamBlack
 
--- FAB (Nút mở menu)
+-- FAB
 local FAB = I("TextButton", {
     Size = UDim2.new(0, 50, 0, 50),
     Position = UDim2.new(0, 20, 0.5, -25),
@@ -286,17 +282,18 @@ I("UIStroke", {Color = C_BORDER, Thickness = 1}, CLOSE)
 
 -- Tabs ngang
 local TABS = I("Frame", {Size = UDim2.new(1, 0, 0, 34), Position = UDim2.new(0, 0, 0, 46), BackgroundTransparency = 1, ZIndex = 202}, HD)
-I("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 10)}, TABS)
+I("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 15)}, TABS)
 
 local PAGES = {}
 local TAB_BTNS = {}
 local function createTab(name, icon)
-    local b = I("TextButton", {Size = UDim2.new(0, 100, 1, 0), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 203}, TABS)
+    local b = I("TextButton", {Size = UDim2.new(0, 90, 1, 0), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 203}, TABS)
     local lbl = I("TextLabel", {Size = UDim2.new(1, 0, 1, 0), BackgroundTransparency = 1, Text = icon .. " " .. name, TextColor3 = C_TXT_S, TextSize = 13, Font = F_BOLD, ZIndex = 204}, b)
     local ind = I("Frame", {Size = UDim2.new(0, 30, 0, 3), Position = UDim2.new(0.5, -15, 1, -3), BackgroundColor3 = C_ACCENT, BorderSizePixel = 0, Visible = false, ZIndex = 205}, b)
     I("UICorner", {CornerRadius = UDim.new(1, 0)}, ind)
     
-    local page = I("ScrollingFrame", {Size = UDim2.new(1, -20, 1, -90), Position = UDim2.new(0, 10, 0, 90), BackgroundTransparency = 1, BorderSizePixel = 0, CanvasSize = UDim2.new(0, 0, 0, 500), ScrollBarThickness = 3, ScrollBarImageColor3 = C_ACCENT, Visible = false, ZIndex = 203}, M)
+    -- Thêm Active=true và Elastisity để hỗ trợ cuộn mượt trên mobile
+    local page = I("ScrollingFrame", {Size = UDim2.new(1, -20, 1, -90), Position = UDim2.new(0, 10, 0, 90), BackgroundTransparency = 1, BorderSizePixel = 0, CanvasSize = UDim2.new(0, 0, 0, 500), ScrollBarThickness = 3, ScrollBarImageColor3 = C_ACCENT, Visible = false, ZIndex = 203, ScrollingDirection = Enum.ScrollingDirection.Y, ElasticBehavior = Enum.ElasticBehavior.WhenScrollable}, M)
     
     PAGES[name] = page
     TAB_BTNS[name] = {btn=b, ind=ind, lbl=lbl}
@@ -314,7 +311,6 @@ local function createTab(name, icon)
     return page
 end
 
--- Hàm hỗ trợ tạo Row tự động căn Y
 local currentY = 0
 local function createSection(parent, title)
     local sec = I("Frame", {Size = UDim2.new(1, -10, 0, 26), Position = UDim2.new(0, 5, 0, currentY), BackgroundColor3 = Color3.fromRGB(18, 18, 22), BorderSizePixel = 0, ClipsDescendants = true, ZIndex = 204}, parent)
@@ -355,6 +351,7 @@ local function createToggle(parent, txt, init, cb)
     currentY = currentY + 42
 end
 
+-- HÀM SLIDER ĐÃ ĐƯỢC TỐI ƯU CHỐNG VUỐT NHẦM
 local function createSlider(parent, label, init, min, max, cb)
     local card = I("Frame", {Size = UDim2.new(1, -10, 0, 50), Position = UDim2.new(0, 5, 0, currentY), BackgroundColor3 = C_CARD, BorderSizePixel = 0, ZIndex = 204}, parent)
     I("UICorner", {CornerRadius = UDim.new(0, 8)}, card)
@@ -372,7 +369,10 @@ local function createSlider(parent, label, init, min, max, cb)
     I("UIStroke", {Color = C_ACCENT, Thickness = 2}, knob)
     
     local hit = I("TextButton", {Size = UDim2.new(1, -24, 0, 20), Position = UDim2.new(0, 12, 0, 24), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 208}, card)
-    local drag = false
+    
+    local dragState = false -- false = không kéo, "pending" = đang chờ check vuốt, true = đang kéo
+    local startPos = Vector2.new()
+    
     local function upd()
         local mx = U:GetMouseLocation().X
         local ap = track.AbsolutePosition.X
@@ -385,43 +385,74 @@ local function createSlider(parent, label, init, min, max, cb)
         valLbl.Text = tostring(real)
         cb(real)
     end
-    hit.InputBegan:Connect(function(i) if i.UserInputType.Name=="MouseButton1" or i.UserInputType.Name=="Touch" then drag=true upd() end end)
-    U.InputChanged:Connect(function(i) if drag and (i.UserInputType.Name=="MouseMovement" or i.UserInputType.Name=="Touch") then upd() end end)
-    U.InputEnded:Connect(function(i) if i.UserInputType.Name=="MouseButton1" or i.UserInputType.Name=="Touch" then drag=false end end)
+    
+    hit.InputBegan:Connect(function(i)
+        if i.UserInputType.Name == "MouseButton1" then
+            dragState = true upd()
+        elseif i.UserInputType.Name == "Touch" then
+            dragState = "pending"
+            startPos = i.Position
+        end
+    end)
+    
+    U.InputChanged:Connect(function(i)
+        if dragState == true and (i.UserInputType.Name == "MouseMovement" or i.UserInputType.Name == "Touch") then
+            upd()
+        elseif dragState == "pending" and i.UserInputType.Name == "Touch" then
+            local delta = i.Position - startPos
+            -- Nếu vuốt dọc > 5px, hủy kéo slider để cho phép cuộn menu
+            if math.abs(delta.Y) > math.abs(delta.X) + 5 then
+                dragState = false 
+            -- Nếu vuốt ngang > 5px, xác nhận kéo slider
+            elseif math.abs(delta.X) > math.abs(delta.Y) + 5 then
+                dragState = true 
+                upd()
+            end
+        end
+    end)
+    
+    U.InputEnded:Connect(function(i)
+        if i.UserInputType.Name == "MouseButton1" or i.UserInputType.Name == "Touch" then
+            dragState = false
+        end
+    end)
     currentY = currentY + 56
 end
 
--- XÂY DỰNG CÁC TRANG
-local PG_ESP = createTab("ESP", "⚙")
+-- XÂY DỰNG CÁC TRANG (3 TAB RÕ RÀNG)
+local PG_VIS = createTab("VISUAL", "⚙")
 currentY = 0
-createSection(PG_ESP, "VISUALS")
-createToggle(PG_ESP, "ESP Master", ON, function(v) ON=v if ON then for _,p in ipairs(P:GetPlayers())do CE(p)end else CA()end end)
-createToggle(PG_ESP, "Highlight", HL, function(v) HL=v if not HL then for _,d in pairs(D)do d.h.Enabled=false end end end)
-createToggle(PG_ESP, "Chams", CH, function(v) CH=v RC() end)
-createToggle(PG_ESP, "Box ESP", BX, function(v) BX=v if not BX then for _,d in pairs(D)do d.bx.Visible=false end end end)
-createToggle(PG_ESP, "Team Color", TP, function(v) TP=v end)
+createSection(PG_VIS, "ESP SETTINGS")
+createToggle(PG_VIS, "ESP Master", ON, function(v) ON=v if ON then for _,p in ipairs(P:GetPlayers())do CE(p)end else CA()end end)
+createToggle(PG_VIS, "Highlight", HL, function(v) HL=v if not HL then for _,d in pairs(D)do d.h.Enabled=false end end end)
+createToggle(PG_VIS, "Chams", CH, function(v) CH=v RC() end)
+createToggle(PG_VIS, "Box ESP", BX, function(v) BX=v if not BX then for _,d in pairs(D)do d.bx.Visible=false end end end)
+createToggle(PG_VIS, "Team Color", TP, function(v) TP=v end)
+PG_VIS.CanvasSize = UDim2.new(0,0,0, currentY + 10)
 
-createSection(PG_ESP, "TEXT INFO")
-createToggle(PG_ESP, "Show Level", SHOW_LV, function(v) SHOW_LV=v end)
-createToggle(PG_ESP, "Show Distance", SHOW_DIST, function(v) SHOW_DIST=v end)
-createToggle(PG_ESP, "Show Health", SHOW_HP, function(v) SHOW_HP=v end)
-createToggle(PG_ESP, "Weapon & Race", SHOW_WP, function(v) SHOW_WP=v end)
+local PG_INFO = createTab("INFO", "📝")
+currentY = 0
+createSection(PG_INFO, "TEXT INFO")
+createToggle(PG_INFO, "Show Level", SHOW_LV, function(v) SHOW_LV=v end)
+createToggle(PG_INFO, "Show Distance", SHOW_DIST, function(v) SHOW_DIST=v end)
+createToggle(PG_INFO, "Show Health", SHOW_HP, function(v) SHOW_HP=v end)
+createToggle(PG_INFO, "Weapon & Race", SHOW_WP, function(v) SHOW_WP=v end)
 
-createSection(PG_ESP, "SKELETON")
-createToggle(PG_ESP, "Skeleton", SKEL, function(v) SKEL=v if not SKEL then for _,d in pairs(D)do for _,o in ipairs(d.sk)do o.f.Visible=false o.g.Visible=false end end end end)
-createToggle(PG_ESP, "Rainbow Bones", RAINBOW, function(v) RAINBOW=v end)
-createToggle(PG_ESP, "Tracer Line", LR>0, function(v) LR=v and 1000 or 0 if not v then for _,d in pairs(D)do d.ln.Visible=false end end end)
-PG_ESP.CanvasSize = UDim2.new(0,0,0, currentY + 10)
+createSection(PG_INFO, "SKELETON & TRACER")
+createToggle(PG_INFO, "Skeleton", SKEL, function(v) SKEL=v if not SKEL then for _,d in pairs(D)do for _,o in ipairs(d.sk)do o.f.Visible=false o.g.Visible=false end end end end)
+createToggle(PG_INFO, "Rainbow Bones", RAINBOW, function(v) RAINBOW=v end)
+createToggle(PG_INFO, "Tracer Line", LR>0, function(v) LR=v and 1000 or 0 if not v then for _,d in pairs(D)do d.ln.Visible=false end end end)
+PG_INFO.CanvasSize = UDim2.new(0,0,0, currentY + 10)
 
 local PG_OPT = createTab("OPTIONS", "👤")
 currentY = 0
-createSection(PG_OPT, "PLAYER")
+createSection(PG_OPT, "PLAYER STATS")
 createToggle(PG_OPT, "Custom Speed", SPD, function(v) SPD=v end)
 createSlider(PG_OPT, "WalkSpeed", SPD_VAL, 16, 300, function(v) SPD_VAL=v end)
 createToggle(PG_OPT, "Custom Jump", JPW, function(v) JPW=v end)
 createSlider(PG_OPT, "JumpPower", JPW_VAL, 50, 500, function(v) JPW_VAL=v end)
 
-createSection(PG_OPT, "ESP THICKNESS") -- PHẦN MỚI THÊM
+createSection(PG_OPT, "ESP THICKNESS")
 createSlider(PG_OPT, "Tracer Thick", LINE_THICK, 1, 10, function(v) LINE_THICK=v end)
 createSlider(PG_OPT, "Skeleton Thick", SKEL_THICK, 1, 10, function(v) SKEL_THICK=v end)
 createSlider(PG_OPT, "Box Thick", BOX_THICK, 1, 10, function(v) BOX_THICK=v end)
@@ -432,9 +463,9 @@ createSlider(PG_OPT, "UI Opacity", 100, 20, 100, function(v) M.BackgroundTranspa
 PG_OPT.CanvasSize = UDim2.new(0,0,0, currentY + 10)
 
 -- Chọn tab mặc định
-TAB_BTNS["ESP"].ind.Visible = true
-TAB_BTNS["ESP"].lbl.TextColor3 = C_ACCENT
-PG_ESP.Visible = true
+TAB_BTNS["VISUAL"].ind.Visible = true
+TAB_BTNS["VISUAL"].lbl.TextColor3 = C_ACCENT
+PG_VIS.Visible = true
 
 -- ANIMATION MỞ/ĐÓNG
 local MENU_OPEN = false
